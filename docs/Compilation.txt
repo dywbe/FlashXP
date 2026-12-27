@@ -1,0 +1,56 @@
+FlashXP 1.0, 27 décembre 2026
+==============================
+
+Le dossier code contient les sources de l'application et de l'installateur, les
+tests et les scripts de compilation. Licence GNU GPL version 3, voir LICENSE.
+Le protocole public des miniports et les fichiers tools/trimnt.c des projets
+RDC ont servi de référence. L'application a sa propre interface et ses propres
+contrôles. Le programme trimnt.exe d'origine n'est ni lancé ni redistribué.
+
+IDENT et AHCINT incluent les miniports de ages2001 et leurs fichiers LICENSE
+(GPL version 3). Le dossier NVMEWIN inclut les licences BSD à trois clauses
+et MPL fournies par le projet. Les mentions d'origine et droits des contributeurs
+restent applicables. Les paquets ne sont pas certifiés par Microsoft ou Apacer.
+Les composants sont fournis sans garantie. Lire Guide.txt dans l'archive
+principale avant utilisation.
+
+Chaque répertoire de pilote contient la sélection de fichiers nécessaire à
+l'édition 2KXP x86, notamment ses binaires, le code C, les fichiers de
+compilation, la licence, le manuel et les essais d'origine. Les autres systèmes
+et variantes F6 ne font pas partie de cette distribution. Les INF destinés à
+Windows reprennent les fins de ligne CRLF prévues par les dépôts. Les SYS et
+DLL sont les binaires amont sans modification. Les sources texte du dépôt sont
+conservées en LF, comme dans les objets Git. Pour recompiler les miniports
+avec les anciennes chaînes Windows, appliquer les fins de ligne indiquées par
+les fichiers .gitattributes et consulter le README.md du projet en question.
+Ne pas installer un INF directement depuis cette archive de développement.
+
+Révisions amont
+IDENT https://github.com/Retro-Driver-Consortium/rdc-idewin/tree/17bf0867ace205c8ed49e9097c222596cc812070
+AHCINT https://github.com/Retro-Driver-Consortium/rdc-ahciwin/tree/8600f52dbb592cb3ef3e301f8d6561565bdbc450
+NVMEWIN https://github.com/Retro-Driver-Consortium/rdc-nvmewin/tree/0c68a6f3e21693f3febd2d0c21322ffcc4563567
+
+Reproduction de l'application
+-----------------------------
+
+Depuis le répertoire contenant code, IDENT, AHCINT et NVMEWIN, sur Linux x86-64
+avec Python 3, GNU gcc 14.2.0 capable de compiler en -m32 et GNU binutils 2.44
+avec l'émulation i386pe, lancer
+
+    sh code/check.sh
+
+Ce script recompile l'interface et réintègre les pilotes existants dans
+out/Installer.exe. Il utilise un lien PE32 sans runtime C ou .NET. Des
+bibliothèques d'importation temporaires sont construites dans work à partir de
+la liste d'API Win32. Seules les DLL de Windows sont résolues à l'exécution.
+Les deux tests utilisent des simulations hôtes compilées avec AddressSanitizer
+et UndefinedBehaviorSanitizer, détection des fuites désactivée. Le dernier test
+vérifie l'en-tête PE, les sommes de contrôle, les dépendances et la présence
+exacte des composants intégrés. Les tests ne chargent pas de pilote et ne
+communiquent avec aucun disque physique. Ils ne valident pas XP sur ce PC.
+
+Pour la seule compilation de l'interface, lancer
+
+    python3 code/build.py
+
+Le guide de l'archive principale décrit les limites et la méthode de retour.

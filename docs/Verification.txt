@@ -1,0 +1,22 @@
+FlashXP 1.0   |   Édition x86 du 27 décembre 2026
+
+IDENT https://github.com/Retro-Driver-Consortium/rdc-idewin/tree/17bf0867ace205c8ed49e9097c222596cc812070
+AHCINT https://github.com/Retro-Driver-Consortium/rdc-ahciwin/tree/8600f52dbb592cb3ef3e301f8d6561565bdbc450
+NVMEWIN https://github.com/Retro-Driver-Consortium/rdc-nvmewin/tree/0c68a6f3e21693f3febd2d0c21322ffcc4563567
+
+out/Installer.exe 948224
+42 scenarios passed
+12 setup, extraction and report simulations passed
+out/Installer.exe f72e3132ba80e298a496cf29fae661ae0160431196c59fb0ab14334c3dfb8a95
+ident.inf 226512be3ff93680317f184b3da247bd4731c7e5793ca44cbf19b95d8aa511fe
+ident.sys 1c7347777b65eeae1adf5d8fbe18bb7ff938de65bc2513f4178e746434bd6eea
+identpp.dll 5d7125416b851d923473f64ca54cb7231739a32a2edc89bc91e3280a3f71cf0d
+ahcint.inf be59ef4184860f8aa7fed4d85ff59f60fef608c26c244803d807b075d5b8e94c
+ahcint.sys 61f5f48700bbc458acf5f8199e02138b60283f49f2dce31aa9ef983cec375370
+ahcipp.dll bc1a2542720e3e134d4fe7ae13f889f638164b81998b9d15f1ef982d2d4962c5
+nvmewin.inf db1763828d0e7d99de15a27a482d2ff7970223993b836d6d093b490ab22f5c5e
+nvmewin.sys 0b6729e4afa57e01922a2f27e7b222bfea506301bd424b061e045eed45c017e7
+nvmewpp.dll f72415aa6c97182cd556ad78227e103e2f01d82afb347c42aa8a6ff055430f45
+PE32, headers, checksums, imports and 15 embedded files checked.
+
+Les simulations sont exécutées sur Linux, hors XP.

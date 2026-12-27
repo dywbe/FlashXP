@@ -1,0 +1,72 @@
+# Line endings for the RDC NVMe driver for Windows
+#
+# Text is stored with LF inside the repository and always checked out with
+# CRLF, on every host (Linux included) and in GitHub "Download ZIP"
+# archives. The 9x/NT/DDK tools (COMMAND.COM, NMAKE, BUILD, MASTER.MK)
+# need CRLF, so the tree can be copied straight into the build guest.
+
+# Default for everything Git detects as text
+* text=auto eol=crlf
+
+# Sources
+*.c        text eol=crlf diff=cpp
+*.h        text eol=crlf diff=cpp
+*.C        text eol=crlf diff=cpp
+*.H        text eol=crlf diff=cpp
+
+# Build files (9X: build.bat, makefile, nvmewin.lnk; NT: build.bat;
+# 2KXP: sources, makefile, nvmewin.rc)
+*.bat      text eol=crlf
+*.BAT      text eol=crlf
+makefile   text eol=crlf
+MAKEFILE   text eol=crlf
+sources    text eol=crlf
+SOURCES    text eol=crlf
+*.lnk      text eol=crlf
+*.LNK      text eol=crlf
+*.mk       text eol=crlf
+*.def      text eol=crlf
+*.rc       text eol=crlf
+
+# Shell scripts (tools\mkpp.sh, MinGW-w64 cross build): LF, sh does not
+# accept CRLF
+*.sh       text eol=lf
+
+# Install files
+*.inf      text eol=crlf
+*.INF      text eol=crlf
+*.oem      text eol=crlf
+*.OEM      text eol=crlf
+disk1      text eol=crlf
+
+# Documentation
+*.md       text eol=crlf
+*.txt      text eol=crlf
+LICENSE    text eol=crlf
+
+# Build output and archives: never touch
+*.sys      binary
+*.SYS      binary
+*.mpd      binary
+*.MPD      binary
+*.vxd      binary
+*.VXD      binary
+*.obj      binary
+*.pdb      binary
+*.res      binary
+*.sym      binary
+*.exe      binary
+*.dll      binary
+*.zip      binary
+*.ZIP      binary
+*.bdl      binary
+*.img      binary
+*.ima      binary
+
+# Preserve the exact bytes of the historical release.
+releases/rdc-nvmewin-3.3/** -text !eol
+
+# Keep the NT floppy tag byte-identical to its 3.3 source.
+releases/rdc-nvmewin-3.4/NT/floppy/disk1 -text !eol
+releases/rdc-nvmewin-3.5/NT/floppy/disk1 -text !eol
+releases/rdc-nvmewin-3.6/NT/floppy/disk1 -text !eol

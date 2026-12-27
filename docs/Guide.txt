@@ -1,0 +1,176 @@
+FlashXP 1.0   |   Windows XP SP3 32 bits
+SSD internes et CompactFlash en mode IDE
+Édition expérimentale du 27 décembre 2026
+
+PREMIER ESSAI SUR UN SSD OU UNE COMPACTFLASH
+
+1. Extraire l'archive dans un dossier local. Garder la carte en place
+   pendant que le PC est allumé. Ne pas changer le mode IDE du BIOS.
+2. Avec un compte administrateur, ouvrir Installer.exe.
+   Au tout premier lancement, choisir Non pour un diagnostic portable,
+   ou Oui pour copier l'application dans Démarrer > Programmes >
+   FlashXP 1.0. Les deux choix ouvrent le diagnostic sans charger
+   de nouveau pilote.
+3. Vérifier la lettre du lecteur et cliquer sur Enregistrer le rapport.
+   Le fichier FlashXP-X-000.txt (X = lettre du lecteur) apparaît sur le Bureau. Si le nom
+   existe, l'index augmente. L'outil ne contacte aucun serveur.
+4. S'arrêter ici sur l'original de la carte. Un essai avec un nouveau
+   pilote doit se faire sur un clone restaurable, d'abord démarré
+   avec l'ancien pilote, seul dans le PC. Vérifier à nouveau le
+   diagnostic sur le clone, dont les capacités peuvent différer.
+
+COMMENT COMPRENDRE LE RÉSULTAT
+
+TRIM non annoncé
+   Le bit 0 du mot ATA 169 n'est pas positionné. Garder le pilote
+   actuel. Un pilote ne peut pas ajouter cette commande au firmware.
+   Une CF peut gérer l'usure de ses cellules de façon autonome.
+   Ne pas employer Secure Erase, Erase Sectors ou un remplissage
+   de zéros comme substitut. Ils peuvent détruire des données ou
+   provoquer des écritures inutiles.
+
+TRIM indéterminé ou identification incomplète
+   Le contrôleur peut bloquer la lecture, ou la carte peut renvoyer
+   des données non exploitables. Garder le pilote. Relever le modèle
+   ATA, le firmware et la référence AP-CF... de l'étiquette une fois
+   le PC éteint. La capacité de 32 Go seule ne distingue pas les
+   différentes séries Apacer.
+
+TRIM annoncé
+   La carte déclare la fonction. Il reste à vérifier le contrôleur,
+   le pilote et le mode de transfert. La prise en charge du DMA et son
+   utilisation effective sont deux informations distinctes. Les mots
+   ATA sont affichés en hexadécimal. Un mot 169 à FFFF est ambigu.
+
+Pilote prêt
+   Le miniport reconnaît le support et accepte une demande de TRIM.
+   Seule une confirmation explicite permet un essai réel. Le compteur
+   indique ce que le pilote a traité. Il ne prouve pas l'effacement
+   interne de la mémoire par le micrologiciel.
+
+PILOTES INCLUS ET LIMITES
+
+- IDENT 1.3 pour contrôleur PCI IDE/PATA, y compris les SSD SATA en
+  mode IDE. Une CF sur adaptateur IDE doit elle-même annoncer TRIM,
+  LBA48 et DMA. IDENT doit en plus utiliser le DMA. Aucune commande
+  d'effacement propre aux anciennes cartes CF n'est envoyée.
+- AHCINT 1.8 pour contrôleur SATA AHCI direct.
+- NVMEWIN 3.6 pour contrôleur NVMe direct déjà visible sous XP.
+  Le pilote confirme sa capacité de désallocation par TRIM_STATUS.
+- SSD ou CF en USB, RAID, contrôleur inconnu, disque absent de XP
+  ou volume à plusieurs extensions ne sont pas pris en charge pour
+  la maintenance. Diagnostic partiel possible.
+- Utiliser uniquement une partition de base MBR, NTFS, FAT ou FAT32,
+  à secteurs logiques de 512 octets, dans les deux premiers Tio.
+  Les filtres de chiffrement, les disques virtuels, les volumes
+  dynamiques, les caches d'écriture tiers et les configurations
+  inhabituelles ne sont pas validés. Ne pas y lancer de maintenance.
+- Aucun pilote F6 pour une nouvelle installation de Windows. Le PC
+  doit déjà pouvoir démarrer et XP doit voir le lecteur à analyser.
+- « Alignement 4 Kio » est une indication de décalage. Aucun secteur
+  n'est déplacé. Un mauvais alignement ne démontre pas un défaut TRIM.
+
+REMPLACEMENT FACULTATIF DU PILOTE DE CONTRÔLEUR
+
+Attention particulière à IDENT. L'INF désactive notamment atapi,
+pciide et intelide, et modifie l'association des contrôleurs IDE
+dans CriticalDeviceDatabase. Le changement concerne toute la machine.
+Une incompatibilité peut provoquer un STOP 0x0000007B au démarrage.
+Le programme refuse de préparer IDENT si le nombre de contrôleurs
+PCI IDE détectés diffère de un. Ce contrôle ne garantit pas le succès.
+Les fichiers sont des pilotes communautaires sans certification WHQL
+fournie dans ce kit. Aucun certificat n'est ajouté à Windows.
+
+Avant de tester, conserver hors du PC une image complète vérifiée
+de la carte avec table de partitions et secteur de démarrage, ainsi
+qu'un support externe capable de restaurer cette image. Vérifier
+l'accès à l'image depuis le support de secours. Débrancher l'original
+à froid et utiliser le clone pour les essais. Sur l'original, rester
+au diagnostic. Si le clone n'a pas le même contrôleur flash, sa
+réussite ne démontre pas la compatibilité de l'original.
+
+Si le diagnostic l'autorise, Préparer le pilote... réexamine le
+lecteur et extrait le paquet correspondant sur le Bureau. Il propose
+ensuite d'ouvrir le Gestionnaire de périphériques. La sélection et
+la validation du changement restent dans l'assistant de Windows.
+
+Sur la copie de test uniquement, identifier le contrôleur par son
+nom et ses identifiants PCI dans Propriétés > Détails. Choisir le
+contrôleur lui-même. Éviter les entrées Canal IDE principal/secondaire
+et Lecteurs de disque. Utiliser Mettre à jour le pilote, choisir
+l'installation depuis une liste ou un emplacement spécifié, puis
+la sélection manuelle et Disque fourni. Indiquer l'INF du dossier
+préparé. Si la référence est incertaine, si XP ne reconnaît pas le
+matériel ou si un autre périphérique risque d'être affecté, annuler.
+Ne jamais forcer un modèle incompatible.
+
+Après redémarrage, contrôler les autres disques et lecteurs optiques,
+puis refaire l'analyse de la même lettre. Ne pas poursuivre en cas
+d'erreurs d'E/S ou de plantage. En cas d'échec, éteindre complètement
+la machine et remettre la CF d'origine restée intacte. Rétablir tout
+réglage matériel modifié lors du clonage. Au besoin restaurer le clone
+depuis le support de secours. Ne pas supprimer un fichier SYS à la main.
+
+ENTRETIEN MANUEL
+
+Fermer les applications. Sauvegarder les données, y compris celles
+qu'il faudrait encore récupérer après une suppression. Le TRIM peut
+rendre ces données définitivement irrécupérables. Ne pas lancer deux
+outils de maintenance à la fois. Ne pas couper l'alimentation, retirer
+la carte ou mettre le PC en veille pendant l'opération.
+
+1. Tester 1 Mio effectue une vraie opération avec un fichier neuf.
+   En cas de succès, la même session propose TRIM manuel.
+2. Lire le disque, la lettre et la quantité affichés avant de valider.
+   La passe crée des fichiers temporaires exclusifs à la racine du
+   volume. Le pilote reconnaît leur motif et demande au périphérique
+   de libérer les blocs correspondants. Aucun ancien fichier n'est
+   ouvert en écriture. Les métadonnées du système de fichiers sont
+   néanmoins écrites et, si un pilote échoue, des données temporaires
+   peuvent aussi être écrites.
+3. Après chaque Mio, FlashXP vérifie les compteurs du pilote. S'ils
+   divergent, le traitement s'interrompt. Le mode temporaire concerne
+   le contrôleur visé. Il est désactivé à la fin, puis les fichiers
+   temporaires sont refermés avec suppression à la fermeture.
+4. La réserve visée est d'environ un huitième du volume, avec un
+   plancher de 2 Gio sur C: et le volume Windows, 512 Mio ailleurs,
+   plus une marge. Les autres processus peuvent consommer de l'espace
+   en parallèle. L'outil ne traite donc qu'une partie de l'espace
+   libre. Il n'intercepte pas les suppressions quotidiennes de XP.
+5. Pour interrompre la passe, utiliser Arrêter et attendre la fin.
+   Si le retour au mode normal n'est pas confirmé, redémarrer XP
+   proprement avant toute autre tentative. Après une coupure, vérifier
+   le système de fichiers avant de reprendre. Éviter les répétitions
+   sans motif et la défragmentation classique d'une CF.
+
+DÉSINSTALLATION ET VALIDATION
+
+Relancer Installer.exe depuis le dossier extrait. Si l'application
+est déjà installée, choisir Non puis confirmer pour retirer la copie
+de l'application. Les rapports et dossiers préparés restent sur le
+Bureau. Cette opération conserve tout pilote que vous avez activé
+dans Windows. Le retour à la CF d'origine ou la restauration de
+l'image est le moyen de retour prévu pour les essais.
+
+Contrôles effectués hors XP : compilation Win32 x86, vérification
+des en-têtes PE, sommes de contrôle, imports et contenus intégrés,
+42 scénarios simulés de diagnostic et de maintenance et 12 essais
+simulés de l'installateur, de l'extraction et du rapport. Les tests
+utilisent des appels système simulés sur Linux. Ni l'interface XP,
+ni les pilotes en fonctionnement, ni la CF physique n'ont été testés
+ici. Aucun résultat de performance ou d'endurance n'est garanti.
+
+ORIGINE
+
+FlashXP fournit l'interface, le diagnostic, le conditionnement et la
+séquence de maintenance. Les trois miniports sont les binaires x86
+des projets Retro Driver Consortium. Leurs sources, licences, journaux
+d'essais amont et les sources de FlashXP se trouvent dans Sources.zip.
+Les essais amont décrivent leurs propres environnements matériels et
+virtuels. Leurs résultats ne constituent pas une validation sur ce PC.
+
+https://github.com/Retro-Driver-Consortium/rdc-idewin
+https://github.com/Retro-Driver-Consortium/rdc-ahciwin
+https://github.com/Retro-Driver-Consortium/rdc-nvmewin
+https://www.apacer.com/en/product/industrial-product/detail/industrial_ssd/industrial_cf6a
+https://www.apacer.com/en/product/industrial-product/detail/industrial_ssd/industrial_cf6_mlc
